@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+server/.env
+client/.env
+
+# Build outputs & uploads
+client/dist/
+server/uploads/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

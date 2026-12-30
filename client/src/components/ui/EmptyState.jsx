@@ -1,0 +1,22 @@
+import './EmptyState.css';
+
+/**
+ * Placeholder UI for empty lists or unstarted modules.
+ * icon: A Lucide icon component
+ */
+export default function EmptyState({ icon: Icon, title, description, action }) {
+  return (
+    <div className="empty-state">
+      {Icon && (
+        <div className="empty-state__icon" aria-hidden="true">
+          <Icon size={32} strokeWidth={1.5} />
+        </div>
+      )}
+      <h3 className="empty-state__title">{title}</h3>
+      {description && (
+        <p className="empty-state__description">{description}</p>
+      )}
+      {action && <div className="empty-state__action">{action}</div>}
+    </div>
+  );
+}
