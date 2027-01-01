@@ -1,0 +1,58 @@
+/* REGISTER PAGE */
+
+.register-container {
+  min-height: 700px;
+}
+
+.register-form-panel {
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+
+.register-form-panel .auth-form-content h1 {
+  font-size: 30px;
+}
+
+.register-form-panel .auth-form {
+  margin-top: 25px;
+  gap: 17px;
+}
+
+.register-form-panel .auth-field {
+  gap: 7px;
+}
+
+.register-form-panel .auth-field input {
+  height: 46px;
+}
+
+.register-form-panel .auth-submit {
+  margin-top: 5px;
+}
+
+.register-form-panel .auth-switch {
+  margin-top: 22px;
+}
+
+.register-form-panel .auth-copyright {
+  margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+  .register-container {
+    min-height: auto;
+  }
+
+  .register-form-panel {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .register-form-panel .auth-form-content h1 {
+    font-size: 26px;
+  }
+
+  .register-form-panel .auth-copyright {
+    margin-top: 30px;
+  }
+}

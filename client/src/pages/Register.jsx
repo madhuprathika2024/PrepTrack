@@ -1,8 +1,8 @@
-
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+import './Register.css';
 
 export default function Register() {
   const navigate = useNavigate();
@@ -16,6 +16,7 @@ export default function Register() {
   });
 
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -51,85 +52,151 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
-        <h1 className="text-3xl font-bold text-gray-900 text-center">
-          Create Account
-        </h1>
+    <div className="auth-page">
+      <div className="auth-container register-container">
 
-        <p className="text-gray-500 text-center mt-2">
-          Start your placement preparation journey.
-        </p>
-
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-          <div>
-            <label className="block text-sm font-medium mb-2">Full Name</label>
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Enter your name"
-              required
-              className="w-full border rounded-lg px-4 py-3"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-2">Email Address</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Enter your email"
-              required
-              className="w-full border rounded-lg px-4 py-3"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-2">Password</label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="Create a password"
-              required
-              minLength={6}
-              className="w-full border rounded-lg px-4 py-3"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-2">Confirm Password</label>
-            <input
-              type="password"
-              name="confirmPassword"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              placeholder="Confirm your password"
-              required
-              className="w-full border rounded-lg px-4 py-3"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg disabled:opacity-50"
-          >
-            {loading ? 'Creating account...' : 'Create Account'}
-          </button>
-        </form>
-
-        <p className="text-center text-sm text-gray-600 mt-6">
-          Already have an account?{' '}
-          <Link to="/login" className="text-blue-600 font-semibold">
-            Login
+        <section className="auth-brand-panel">
+          <Link to="/register" className="auth-brand">
+            <span className="auth-logo">P</span>
+            <span>PrepTrack</span>
           </Link>
-        </p>
+
+          <div className="auth-brand-content">
+            <span className="auth-eyebrow">START YOUR JOURNEY</span>
+
+            <h2>
+              Build your skills.
+              <br />
+              Track your growth.
+              <br />
+              Shape your future.
+            </h2>
+
+            <p>
+              One place to organize your learning, monitor your preparation,
+              and become placement ready.
+            </p>
+
+            <div className="auth-feature-list">
+              <div>✓ Set your preparation goals</div>
+              <div>✓ Track your daily progress</div>
+              <div>✓ Stay ready for opportunities</div>
+            </div>
+          </div>
+
+          <div className="auth-brand-footer">
+            Every big achievement starts with one step.
+          </div>
+        </section>
+
+        <section className="auth-form-panel register-form-panel">
+          <div className="auth-form-content">
+
+            <div className="auth-mobile-brand">
+              <span className="auth-logo">P</span>
+              <span>PrepTrack</span>
+            </div>
+
+            <span className="auth-form-eyebrow">GET STARTED</span>
+
+            <h1>Create your account</h1>
+
+            <p className="auth-description">
+              Let's get you ready for your dream placement!
+            </p>
+
+            <form onSubmit={handleSubmit} className="auth-form">
+
+              <div className="auth-field">
+                <label htmlFor="register-name">Full name</label>
+                <input
+                  id="register-name"
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Enter your full name"
+                  autoComplete="name"
+                  required
+                />
+              </div>
+
+              <div className="auth-field">
+                <label htmlFor="register-email">Email address</label>
+                <input
+                  id="register-email"
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  required
+                />
+              </div>
+
+              <div className="auth-field">
+                <label htmlFor="register-password">Password</label>
+
+                <div className="auth-password-wrapper">
+                  <input
+                    id="register-password"
+                    type={showPassword ? 'text' : 'password'}
+                    name="password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    placeholder="Create a password"
+                    minLength={6}
+                    autoComplete="new-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="auth-show-password"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? 'Hide' : 'Show'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="auth-field">
+                <label htmlFor="register-confirm">Confirm password</label>
+                <input
+                  id="register-confirm"
+                  type={showPassword ? 'text' : 'password'}
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  placeholder="Re-enter your password"
+                  minLength={6}
+                  autoComplete="new-password"
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="auth-submit"
+                disabled={loading}
+              >
+                {loading ? 'Creating account...' : 'Create Account →'}
+              </button>
+
+            </form>
+
+            <p className="auth-switch">
+              Already have an account?
+              <Link to="/login">Sign in</Link>
+            </p>
+
+            <div className="auth-copyright">
+              © 2027 PrepTrack. All rights reserved.
+            </div>
+          </div>
+        </section>
+
       </div>
     </div>
   );

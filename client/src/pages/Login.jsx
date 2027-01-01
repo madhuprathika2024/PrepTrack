@@ -1,8 +1,8 @@
-
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+import './Login.css';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -14,6 +14,7 @@ export default function Login() {
   });
 
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -28,7 +29,6 @@ export default function Login() {
     try {
       setLoading(true);
       await login(formData);
-
       toast.success('Login successful!');
       navigate('/');
     } catch (error) {
@@ -39,62 +39,120 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
-        <h1 className="text-3xl font-bold text-gray-900 text-center">
-          Welcome Back
-        </h1>
+    <div className="auth-page">
+      <div className="auth-container">
 
-        <p className="text-gray-500 text-center mt-2">
-          Login to continue your PrepTrack journey.
-        </p>
-
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-          <div>
-            <label className="block text-sm font-medium mb-2">
-              Email Address
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Enter your email"
-              required
-              className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-2">
-              Password
-            </label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="Enter your password"
-              required
-              className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg disabled:opacity-50"
-          >
-            {loading ? 'Logging in...' : 'Login'}
-          </button>
-        </form>
-
-        <p className="text-center text-sm text-gray-600 mt-6">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-blue-600 font-semibold">
-            Register
+        <section className="auth-brand-panel">
+          <Link to="/login" className="auth-brand">
+            <span className="auth-logo">P</span>
+            <span>PrepTrack</span>
           </Link>
-        </p>
+
+          <div className="auth-brand-content">
+            <span className="auth-eyebrow">YOUR PLACEMENT JOURNEY</span>
+
+            <h2>
+              Prepare smarter.
+              <br />
+              Grow faster.
+              <br />
+              Get placed.
+            </h2>
+
+            <p>
+              Keep your preparation organized, track your progress,
+              and move one step closer to your dream career.
+            </p>
+
+            <div className="auth-feature-list">
+              <div>✓ Track your DSA progress</div>
+              <div>✓ Organize your study schedule</div>
+              <div>✓ Manage your placement journey</div>
+            </div>
+          </div>
+
+          <div className="auth-brand-footer">
+            Your goals. Your progress. Your future.
+          </div>
+        </section>
+
+        <section className="auth-form-panel">
+          <div className="auth-mobile-brand">
+            <span className="auth-logo">P</span>
+            <span>PrepTrack</span>
+          </div>
+
+          <div className="auth-form-content">
+            <span className="auth-form-eyebrow">WELCOME BACK</span>
+
+            <h1>Sign in to your account</h1>
+
+            <p className="auth-description">
+              Continue where you left off. Your journey awaits!
+            </p>
+
+            <form onSubmit={handleSubmit} className="auth-form">
+
+              <div className="auth-field">
+                <label htmlFor="login-email">Email address</label>
+                <input
+                  id="login-email"
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  required
+                />
+              </div>
+
+              <div className="auth-field">
+                <label htmlFor="login-password">Password</label>
+
+                <div className="auth-password-wrapper">
+                  <input
+                    id="login-password"
+                    type={showPassword ? 'text' : 'password'}
+                    name="password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    placeholder="Enter your password"
+                    autoComplete="current-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="auth-show-password"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? 'Hide' : 'Show'}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="auth-submit"
+                disabled={loading}
+              >
+                {loading ? 'Signing in...' : 'Sign In →'}
+              </button>
+
+            </form>
+
+            <p className="auth-switch">
+              Don't have an account?
+              <Link to="/register">Create an account</Link>
+            </p>
+
+            <div className="auth-copyright">
+              © 2027 PrepTrack. All rights reserved.
+            </div>
+          </div>
+        </section>
+
       </div>
     </div>
   );
